@@ -1,6 +1,6 @@
 export const EMBED_COLOR = 0xffd700;
 
-export const ACTIVITY_TEXT = "we're back!";
+export const ACTIVITY_TEXT = 'use /github if you want to improve the bot!';
 
 export const EMOJIS = {
   slimeLord: '<:slime_lord:781391458103590932>',
