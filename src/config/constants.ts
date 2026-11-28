@@ -1,6 +1,6 @@
 export const EMBED_COLOR = 0xffd700;
 
-export const ACTIVITY_TEXT = 'v4.1 is out! Check out the new /potioncost command!';
+export const ACTIVITY_TEXT = 'v5.0 is out! Check out /changelog!';
 
 export const EMOJIS = {
   slimeLord: '<:slime_lord:781391458103590932>',

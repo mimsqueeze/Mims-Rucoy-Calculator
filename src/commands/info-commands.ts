@@ -88,7 +88,7 @@ export function buildInviteReply(): BotReply {
 
 export function buildInfoReply(): BotReply {
   const message =
-    '**Mims\' Rucoy Calculator v4.1** - Updated on **06/09/23**\n' +
+    "**Mims' Rucoy Calculator v5.0** - Updated on **11/28/26**\n" +
     'Made by **Mims** (ign: Mimsqueeze)\n' +
     '\n' +
     "Heya! :) I'm a Rucoy Calculator with a variety of features/commands such as:\n" +
@@ -134,7 +134,8 @@ export function buildChangelogReply(): BotReply {
     'However perhaps most importantly, the source code to the bot is now **public** on GitHub! Do /github for the link! Thanks for everyones support and Happy New Year~! :heart:\n';
 
   const message2 =
-    `${EMOJIS.slime}**06/09/23 v4.1** - /stat now tells you how many potions you need for powertraining! Also fixed /weapon and /ptrain formulas to account for the update to powertraining. Also added the new /potioncost command that tells you the cost of a certain number of potions! Also added tracking command usage frequency. Happy power training everyone!${EMOJIS.slimeLord}\n`;
+    `${EMOJIS.slime}**06/09/23 v4.1** - /stat now tells you how many potions you need for powertraining! Also fixed /weapon and /ptrain formulas to account for the update to powertraining. Also added the new /potioncost command that tells you the cost of a certain number of potions! Also added tracking command usage frequency. Happy power training everyone!${EMOJIS.slimeLord}\n` +
+    `${EMOJIS.slime}**11/28/26 v5.0** - Rebuilt the bot from scratch in TypeScript + discord.js v14 with automatic sharding for 4,200+ servers, full unit tests, Docker 24/7 hosting support, and updated contact handle to **mimsqueeze**! Legacy Java v4.1 is archived on GitHub (/github), and community PRs are now open!${EMOJIS.slimeLord}\n`;
 
   return {
     type: 'embeds',

@@ -1,6 +1,6 @@
 {
   "name": "mims-rucoy-calculator",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "Public Discord Bot for the Rucoy Online Community (TypeScript + discord.js v14)",
   "type": "module",
   "private": true,

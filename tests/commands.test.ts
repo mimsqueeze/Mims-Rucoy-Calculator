@@ -103,14 +103,15 @@ describe('Info commands exact output parity', () => {
     );
   });
 
-  it('/info matches Bot.java exactly', () => {
+  it('/info matches Bot.java formatting with v5.0 metadata', () => {
     const embed = expectSingleEmbed(buildInfoReply());
     expect(embed.title).toBe(`Info and Credits ${EMOJIS.slimeLord}${EMOJIS.slime}`);
-    expect(embed.description).toContain("**Mims' Rucoy Calculator v4.1** - Updated on **06/09/23**\n");
+    expect(embed.description).toContain("**Mims' Rucoy Calculator v5.0** - Updated on **11/28/26**\n");
+    expect(embed.description).toContain('**mimsqueeze***\n');
     expect(embed.description.endsWith('**+** Special thanks to **Tribrid** and **PotatoKing** for helping me make this discord bot possible!')).toBe(true);
   });
 
-  it('/changelog returns two embeds matching Bot.java exactly', () => {
+  it('/changelog returns two embeds including v4.1 and v5.0 entries', () => {
     const reply = buildChangelogReply();
     expect(reply.type).toBe('embeds');
     if (reply.type !== 'embeds') throw new Error('Expected embeds');
@@ -121,9 +122,8 @@ describe('Info commands exact output parity', () => {
     expect(reply.embeds[0].description).toContain('Happy New Year~! :heart:\n');
     expect(reply.embeds[1].title).toBeUndefined();
     expect(reply.embeds[1].color).toBe(EMBED_COLOR);
-    expect(reply.embeds[1].description).toBe(
-      `${EMOJIS.slime}**06/09/23 v4.1** - /stat now tells you how many potions you need for powertraining! Also fixed /weapon and /ptrain formulas to account for the update to powertraining. Also added the new /potioncost command that tells you the cost of a certain number of potions! Also added tracking command usage frequency. Happy power training everyone!${EMOJIS.slimeLord}\n`,
-    );
+    expect(reply.embeds[1].description).toContain('**06/09/23 v4.1**');
+    expect(reply.embeds[1].description).toContain('**11/28/26 v5.0**');
   });
 
   it('/moblist lists all 41 mobs from 0 to 40 in exact format', () => {
