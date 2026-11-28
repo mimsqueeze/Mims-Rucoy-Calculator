@@ -5,6 +5,8 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License](https://img.shields.io/github/license/mimsqueeze/Mims-Rucoy-Calculator)](LICENSE)
 
+![Mims' Rucoy Calculator Banner](assets/banner.png)
+
 A public Discord bot for the **Rucoy Online** community, serving 4,200+ servers with training, damage, one-shot, stat, and economy calculators via Discord Slash Commands.
 
 Rebuilt in **TypeScript + `discord.js` v14** with automatic sharding, full unit test coverage, and Docker support.
