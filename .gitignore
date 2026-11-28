@@ -1,11 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
 
-# Folders/Files #
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+Token.env
+tokens.txt
+
+# Runtime logs (keep template if desired, ignore temp backups)
+*.log.tmp
+
+# Legacy Java / IDE artifacts
 out/
 lib/
 .idea/
-tokens.txt
 .vscode/
-Token.env
-
-# File Types #
 *.iml

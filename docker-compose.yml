@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    container_name: mims-rucoy-calculator
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./commands.log:/app/commands.log

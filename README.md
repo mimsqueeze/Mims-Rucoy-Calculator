@@ -1,87 +1,151 @@
 # Mims-Rucoy-Calculator
-A Public Discord Bot for the Rucoy Online Community on Discord! Utilizes the new Slash Command Interactions.
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?logo=discord&logoColor=white)](https://discord.js.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![License](https://img.shields.io/github/license/mimsqueeze/Mims-Rucoy-Calculator)](LICENSE)
+
+A public Discord bot for the **Rucoy Online** community, serving 4,200+ servers with training, damage, one-shot, stat, and economy calculators via Discord Slash Commands.
+
+Rebuilt in **TypeScript + `discord.js` v14** with automatic sharding, full unit test coverage, and Docker support.
+
 ## Table of Contents
-- [Getting Started](#Getting-Started)
-- [Instructions of Use](#Instructions-of-Use)
-- [Command List](#Command-List)
-- [Credits and Acknowledgements](#Credits-and-Acknowledgements)
+- [Getting Started](#getting-started)
+- [Command List](#command-list)
+- [Self-Hosting & Local Development](#self-hosting--local-development)
+- [Docker Deployment (24/7 Hosting)](#docker-deployment-247-hosting)
+- [Project Structure](#project-structure)
+- [Contributing](#contributing)
+- [Legacy Java v4.1 Archive](#legacy-java-v41-archive)
+- [Credits & Contact](#credits--contact)
+
+---
 
 ## Getting Started
-To get started using this Discord Bot, you first need to be in a Discord Server with the Bot. If you are not in a Discord Server with the bot, simply create a new Discord server and invite the Bot by [**clicking this link**](https://discord.com/api/oauth2/authorize?client_id=758831061596635136&permissions=139586754624&scope=applications.commands%20bot).
 
-Alternatively, if you want to run your own version of the Bot, you will need to clone the repository, create a new Application through the [**Discord Developer Portal**](https://discord.com/developers/applications), create a new Bot in the Bot tab, and copy paste the token into the Token.env file. Then, simply run the Main.java file in the src/bot folder your Discord Bot should now be running. Then, you can generate an invite link through the URL Generator in the OAuth2 tab to invite it to your server. 
+1. Invite the bot to your Discord server using the [**official invite link**](https://discord.com/api/oauth2/authorize?client_id=758831061596635136&permissions=139586754624&scope=applications.commands%20bot).
+2. Type `/` in any server channel and select **Mims Rucoy Calculator** to browse all commands.
+3. Fill in the required options (and optional parameters to customize buffs, weapon attack, tick rate, etc.).
 
-## Instructions of Use
-With the new [**Slash Command Update**](https://support.discord.com/hc/en-us/articles/1500000368501-Slash-Commands-FAQ) the prefix has been changed to`/`. Therefore, to use the bot, start by typing a slash `/` into the message box, and a list of commands should show up from the different bots your server. You can filter out the commands from this Bot by selecting the **Mims Rucoy Calculator** icon on the left. Then, simply select the desired command to execute and fill in the required parameters. (Filling in optional parameters may change the output of the command).  The command list is below, and can also be found in the `/help` command.
+---
 
 ## Command List
-Note: Parameters marked with an astericks **(\*)** are optional parameters, some of which are given default values. The rest are required parameters for the command. `buffs` default will always be 0.
 
-#### /train [base] [stat] [buffs]\* [weapon atk]\*
-Calculates the mob that you can train effectively on.
-`weapon atk` default is 5.
+> Parameters marked with `*` are optional. `buff` always defaults to `0`. Use `/moblist` to look up Mob IDs.
 
-#### /ptrain [class] [base] [stat] [buffs]\* [weapon atk]\* [ticks]\*
-Calculates the mob that you can power-train effectively on.
-`weapon atk` default is 5. `ticks` default is 3.
+### Training & Combat
+| Command | Parameters | Defaults | Description |
+| :--- | :--- | :--- | :--- |
+| `/train` | `base`, `stat`, `buff*`, `weaponatk*` | `buff`: `0`, `weaponatk`: `5` | Finds the best mob to AFK-train on, tickrate, time to kill, and stats needed for the next mob. |
+| `/ptrain` | `class`, `base`, `stat`, `buff*`, `weaponatk*`, `tick*` | `buff`: `0`, `weaponatk`: `5`, `tick`: `4` | Finds the best mob to power-train on for Melee, Distance, or Magic. |
+| `/dmg` | `attacktype`, `mob`, `weaponatk`, `base`, `stat`, `buff*` | `buff`: `0` | Calculates normal and critical damage against a specific mob. |
+| `/weapon` | `attacktype`, `mob`, `base`, `stat`, `buff*` | `buff`: `0` | Recommends the weapon tier needed to train or power-train on a specific mob. |
+| `/oneshot` | `attacktype`, `mob`, `base`, `weaponatk`, `stat*`, `buff*`, `consistency*` | `buff`: `0`, `consistency`: `80%` | Checks if you one-shot a mob (if `stat` is given) or calculates the stat needed to one-shot it. |
+| `/moblist` | — | — | Displays all supported mobs and their Mob IDs. |
 
-#### /moblist
-Shows the list of mob IDs.
+### Progression & Economy
+| Command | Parameters | Defaults | Description |
+| :--- | :--- | :--- | :--- |
+| `/stat` | `stat1`, `stat2`, `statrate*` | Breakdown for AFK & 4-tick ptrain (`1x`–`2.5x`) | Calculates ticks, training time, and mana potions needed to reach a goal stat. |
+| `/offline` | `stat1`, `stat2*`, `hours*` | Provide **either** `stat2` or `hours` | Calculates offline training time to reach `stat2`, or resulting stat after `hours` at 600 exp/hr. |
+| `/exp` | `level` | — | Shows total experience at a base level and experience needed for the next level. |
+| `/grind` | `base1`, `base2`, `grindrate*` | `grindrate`: `2,000,000` exp/hr | Calculates experience and time needed to grind from `base1` to `base2`. |
+| `/skull` | `base` | — | Calculates gold required for Yellow, Orange, Red, and Black skulls at a base level. |
+| `/potioncost` | `numpotions` | — | Calculates total gold cost for regular, Greater, Super, and Ultimate potions. |
 
-#### /oneshot [attacktype] [mobID] [base] [weaponatk] [stat]\* [buffs]\* [consistency]\*
-Calculates whether you already one-shot a mob if a stat is given, or the stat level needed to one-shot a certain mob.
-`consistency` default is 80%.
-Do /moblist for the list of mob IDs.
+### Utility & Info
+| Command | Description |
+| :--- | :--- |
+| `/help` | Displays the full in-Discord command list. |
+| `/changelog` | Shows the bot's version history. |
+| `/info` | Shows bot info and credits. |
+| `/invite` | Displays the invite link to add the bot to a server. |
+| `/github` | Links to this GitHub repository. |
 
-#### /weapon [attacktype] [mobID] [base] [stat] [buffs]\*
-Calculates the weapon needed to train on a certain mob.
-Do /moblist for the list of mob IDs.
+---
 
-#### /dmg [attacktype] [mobID] [base] [stat] [buffs]\* [weapon atk]
-Calculates the damage you do to certain mobs.
-Do /moblist for the list of mob IDs.
+## Self-Hosting & Local Development
 
-#### /stat [stat1] [stat2] [statrate]\*
-Calculates the time, amount of experience, and potions needed to reach a certain stat level.
-`statrate` default is 3600 exp/hour.
+Requires **Node.js 20+**.
 
-#### /offline [stat1] [stat2]\* [hours]\*
-Can only take **either** `stat2` or `hours`. If provided `stat2`, calculates the number of hours needed to reach the `stat2` stat from offline training. If provided `hours`, calculates the resulting stat level from `hours` hours of offline training. 
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/mimsqueeze/Mims-Rucoy-Calculator.git
+   cd Mims-Rucoy-Calculator
+   npm install
+   ```
+2. Create a `.env` file from `.env.example` and paste your bot token from the [**Discord Developer Portal**](https://discord.com/developers/applications):
+   ```bash
+   cp .env.example .env
+   ```
+   ```env
+   DISCORD_TOKEN=your_discord_bot_token_here
+   # Optional: set GUILD_ID for instant slash command registration in a test server
+   GUILD_ID=
+   ```
+3. Run in development mode (auto-reloads on file changes):
+   ```bash
+   npm run dev
+   ```
+4. Verify types, unit tests, and production build:
+   ```bash
+   npm run typecheck
+   npm test
+   npm run build
+   npm start
+   ```
 
-#### /exp [base]
-Calculates the experience at a certain base level.
+---
 
-#### /grind [base1] [base2] [grindrate]\*
-Calculates the time and amount of experience needed to reach a certain base level.
-`grindrate` default is 2000000.
+## Docker Deployment (24/7 Hosting)
 
-#### /skull [base]
-Calculates the amount of gold needed to skull for a certain base level.
+The bot uses `shards: 'auto'` and zero Gateway intents, keeping memory usage low (~60–90 MB) even across 4,200+ servers. You can run it 24/7 with Docker on any lightweight host (e.g., Oracle Cloud Always Free, GCP `e2-micro`, Fly.io, or Railway):
 
-#### /potioncost [numpotions]
-Calculates the amount of gold needed for a certain number potions.
+```bash
+cp .env.example .env
+# Add your DISCORD_TOKEN to .env
+docker compose up -d --build
+```
 
-#### /help
-Displays the command list.
+---
 
-#### /changelog
-Shows the changelog.
+## Project Structure
 
-#### /info
-Shows more information about the bot.
+```text
+src/
+├── index.ts                # Bot entrypoint, auto-sharding, presence, command router
+├── register-commands.ts    # Standalone slash command registration script
+├── config/                 # Constants, emojis, and environment loader
+├── data/                   # Mob and weapon tables (mobs.ts, weapons.ts)
+├── core/                   # Pure game formulas, number formatting, command logger
+└── commands/               # Modular slash command handlers (one file per calculator)
+tests/                      # Vitest unit & output-parity tests
+archive/v4.1-java/          # Preserved original Java / JDA v4.1 implementation
+```
 
-#### /invite
-Shows the invite link to add the bot to your server.
-*Make sure you give the bot ALL of the permissions requested.
+---
 
-#### /github
-Displays the github link containing the source code for the bot. Oh, hi there!👋  
+## Contributing
 
-## Credits and Acknowledgements
+Community contributions are welcome! Whether you want to add new Rucoy Online mobs/weapons, refine formulas, fix bugs, or suggest new features:
+
+- Open an **Issue** to report a bug, share updated game formulas, or propose a feature.
+- Submit a **Pull Request** — see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup instructions, code organization, and PR guidelines. Every PR automatically runs TypeScript typechecking, unit tests, and a production build via GitHub Actions.
+
+---
+
+## Legacy Java v4.1 Archive
+
+The original Java / JDA v4.1 source code is preserved in [`archive/v4.1-java/`](archive/v4.1-java/) and tagged in Git as `v4.1-java-archive` (branch `archive/v4.1-java`). See [`archive/v4.1-java/ARCHIVE_README.md`](archive/v4.1-java/ARCHIVE_README.md) for instructions on restoring or running it.
+
+---
+
+## Credits & Contact
+
 **Special thanks to:**
-- Tribrid#6932 for helping to provide some of the formulas
-- potatoking#1441 for assisting the development of the bot and the migration to Slash Commands
-- Hikari#2056 for being an awesome community organizer
-- The Rucoy Community for offering encouragement and giving amazing suggestions that continue to motivate me to work on this project
+- **Tribrid** for helping provide game formulas
+- **PotatoKing** for assisting with development and the original migration to Slash Commands
+- **Hikari** for being an awesome community organizer
+- **The Rucoy Online Community** for ongoing feedback, bug reports, and feature suggestions
 
-***Note: If you would like to contact me for whatever reason (questions, suggestions, reporting a bug, etc.), send me a message on discord: *mims#6519.**
+Questions, suggestions, or bug reports? Open a GitHub Issue or message me on Discord: **`mimsqueeze`**.
