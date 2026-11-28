@@ -99,13 +99,22 @@ Requires **Node.js 20+**.
 
 ## Docker Deployment (24/7 Hosting)
 
-The bot uses `shards: 'auto'` and zero Gateway intents, keeping memory usage low (~60–90 MB) even across 4,200+ servers. You can run it 24/7 with Docker on any lightweight host (e.g., Oracle Cloud Always Free, GCP `e2-micro`, Fly.io, or Railway):
+The bot uses `shards: 'auto'` and zero Gateway intents, keeping memory usage low (~60–90 MB) even across 4,200+ servers. You can run it 24/7 with Docker on any lightweight host (e.g., Google Cloud `e2-micro` Always Free, Oracle Cloud Always Free, Fly.io, or Railway):
 
 ```bash
 cp .env.example .env
 # Add your DISCORD_TOKEN to .env
 docker compose up -d --build
 ```
+
+### Release & Auto-Deploy Pipeline
+- **`main`** is the single source of truth; all changes enter via PRs verified by [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+- Publishing a **GitHub Release** (e.g. `v5.1`) automatically triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which:
+  1. Runs `typecheck`, `test`, and `build`
+  2. Builds and pushes the Docker image to `ghcr.io/mimsqueeze/mims-rucoy-calculator` (`:latest` and `:<tag>`)
+  3. SSHes into the production VM to pull the new image, restart the container, and prune old images (preserving `.env` and `commands.log`)
+- You can also trigger a manual deploy or roll back to any previous tag (e.g. `v5.0`) from **GitHub Actions → Build & Deploy → Run workflow**.
+- Required repository secrets for auto-deploy: `GCP_VM_HOST`, `GCP_VM_USER`, and `GCP_SSH_KEY`.
 
 ---
 

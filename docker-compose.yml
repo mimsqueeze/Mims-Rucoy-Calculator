@@ -1,5 +1,6 @@
 services:
   bot:
+    image: ghcr.io/mimsqueeze/mims-rucoy-calculator:${IMAGE_TAG:-latest}
     build: .
     container_name: mims-rucoy-calculator
     restart: unless-stopped
